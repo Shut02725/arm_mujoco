@@ -1,0 +1,127 @@
+<?xml version="1.0"?>
+<mujoco model="tendon_arm">
+    <option timestep="0.005" iterations="50" solver="Newton" tolerance="1e-10"/>
+
+    <visual>
+        <rgba haze="0.3 0.3 0.3 1"/>
+    </visual>
+
+    <default>
+        <joint type="hinge" axis="0 0 1" limited="true" range="0 120" damping="0.1"/>
+        <muscle ctrllimited="true" ctrlrange="0 1"/>
+    </default>
+
+    <asset>
+        <texture type="skybox" builtin="gradient" rgb1="0.6 0.6 0.6" rgb2="0 0 0" width="512" height="512"/>
+        <texture name="texplane" type="2d" builtin="checker" rgb1="0.25 0.25 0.25" rgb2="0.3 0.3 0.3" width="512" height="512" mark="cross" markrgb="0.8 0.8 0.8"/>
+        <material name="matplane" reflectance="0.3" texture="texplane" texrepeat="1 1" texuniform="true"/>
+    </asset>
+
+    <worldbody>
+        <!-- Floor -->
+        <geom name="floor" type="plane" pos="0 0 -0.5" size="0 0 1" material="matplane"/>
+        <light directional="true" diffuse="0.8 0.8 0.8" specular="0.2 0.2 0.2" pos="0 0 5" dir="0 0 -1"/>
+
+        <site name="s0L" pos="-1.15 0 0" size="0.02"/>
+        <site name="x0L" pos="-1.0 -0.15 0" size="0.02" rgba="0 0.7 0 1" group="1"/>
+
+        <!-- ================= LEFT ARM ================= -->
+        <body pos="-1.0 0 0">
+            <geom name="upper_arm_L" type="capsule" fromto="0 0 0 0.5 0 0" size="0.045" rgba="0.5 0.1 0.1 1" mass="2.0"/>
+            <joint name="shoulder_L"/>
+            <geom name="shoulder_L" type="cylinder" pos="0 0 0" size="0.1 0.05" rgba="0.5 0.1 0.8 0.5" mass="0.5" group="1"/>
+
+            <!-- Sites -->
+            <site name="s1L" pos="0.15 0.06 0" size="0.02"/>
+            <site name="s2L" pos="0.15 -0.06 0" size="0.02"/>
+            <site name="s3L" pos="0.4 0.06 0" size="0.02"/>
+            <site name="s4L" pos="0.4 -0.06 0" size="0.02"/>
+            <site name="s5L" pos="0.25 0.1 0" size="0.02"/>
+            <site name="s6L" pos="0.25 -0.1 0" size="0.02"/>
+            <site name="x1L" pos="0.5 -0.15 0" size="0.02" rgba="0 0.7 0 1" group="1"/>
+
+            <!-- Forearm -->
+            <body pos="0.5 0 0">
+                <geom name="forearm_L" type="capsule" fromto="0 0 0 0.5 0 0" size="0.035" rgba="0.5 0.1 0.1 1" mass="1.5"/>
+                <joint name="elbow_L"/>
+                <geom name="elbow_L" type="cylinder" pos="0 0 0" size="0.08 0.05" rgba="0.5 0.1 0.8 0.5" mass="0.3" group="1"/>
+
+                <site name="s7L" pos="0.11 0.05 0" size="0.02"/>
+                <site name="s8L" pos="0.11 -0.05 0" size="0.02"/>
+            </body>
+        </body>
+
+        <!-- ================= RIGHT ARM ================= -->
+        <site name="s0R" pos="0.85 0 0" size="0.02"/>
+        <site name="x0R" pos="1.0 -0.15 0" size="0.02" rgba="0 0.7 0 1" group="1"/>
+
+        <body pos="1.0 0 0">
+            <geom name="upper_arm_R" type="capsule" fromto="0 0 0 0.5 0 0" size="0.045" rgba="0.5 0.1 0.1 1" mass="2.0"/>
+            <joint name="shoulder_R"/>
+            <geom name="shoulder_R" type="cylinder" pos="0 0 0" size="0.1 0.05" rgba="0.5 0.1 0.8 0.5" mass="0.5" group="1"/>
+
+            <!-- Sites -->
+            <site name="s1R" pos="0.15 0.06 0" size="0.02"/>
+            <site name="s2R" pos="0.15 -0.06 0" size="0.02"/>
+            <site name="s3R" pos="0.4 0.06 0" size="0.02"/>
+            <site name="s4R" pos="0.4 -0.06 0" size="0.02"/>
+            <site name="s5R" pos="0.25 0.1 0" size="0.02"/>
+            <site name="s6R" pos="0.25 -0.1 0" size="0.02"/>
+            <site name="x1R" pos="0.5 -0.15 0" size="0.02" rgba="0 0.7 0 1" group="1"/>
+
+            <!-- Forearm -->
+            <body pos="0.5 0 0">
+                <geom name="forearm_R" type="capsule" fromto="0 0 0 0.5 0 0" size="0.035" rgba="0.5 0.1 0.1 1" mass="1.5"/>
+                <joint name="elbow_R"/>
+                <geom name="elbow_R" type="cylinder" pos="0 0 0" size="0.08 0.05" rgba="0.5 0.1 0.8 0.5" mass="0.3" group="1"/>
+
+                <site name="s7R" pos="0.11 0.05 0" size="0.02"/>
+                <site name="s8R" pos="0.11 -0.05 0" size="0.02"/>
+            </body>
+        </body>
+    </worldbody>
+
+    <!-- ================= Tendons ================= -->
+    <tendon>
+        <!-- Left Arm -->
+        <spatial name="SF_L" width="0.01" rgba="1 0.4 0.4 1"><site site="s0L"/><geom geom="shoulder_L"/><site site="s1L"/></spatial>
+        <spatial name="SE_L" width="0.01" rgba="0.4 0.8 0.8 1"><site site="s0L"/><geom geom="shoulder_L" sidesite="x0L"/><site site="s2L"/></spatial>
+        <spatial name="EF_L" width="0.01" rgba="0.3 0.6 1 1"><site site="s3L"/><geom geom="elbow_L"/><site site="s7L"/></spatial>
+        <spatial name="EE_L" width="0.01" rgba="1 0.8 0.2 1"><site site="s4L"/><geom geom="elbow_L" sidesite="x1L"/><site site="s8L"/></spatial>
+        <spatial name="BF_L" width="0.009" rgba="0.4 0.6 0.4 1"><site site="s0L"/><geom geom="shoulder_L"/><site site="s5L"/><geom geom="elbow_L"/><site site="s7L"/></spatial>
+        <spatial name="BE_L" width="0.009" rgba="0.6 0.4 0.6 1"><site site="s0L"/><geom geom="shoulder_L" sidesite="x0L"/><site site="s6L"/><geom geom="elbow_L" sidesite="x1L"/><site site="s8L"/></spatial>
+
+        <!-- Right Arm -->
+        <spatial name="SF_R" width="0.01" rgba="1 0.4 0.4 1"><site site="s0R"/><geom geom="shoulder_R"/><site site="s1R"/></spatial>
+        <spatial name="SE_R" width="0.01" rgba="0.4 0.8 0.8 1"><site site="s0R"/><geom geom="shoulder_R" sidesite="x0R"/><site site="s2R"/></spatial>
+        <spatial name="EF_R" width="0.01" rgba="0.3 0.6 1 1"><site site="s3R"/><geom geom="elbow_R"/><site site="s7R"/></spatial>
+        <spatial name="EE_R" width="0.01" rgba="1 0.8 0.2 1"><site site="s4R"/><geom geom="elbow_R" sidesite="x1R"/><site site="s8R"/></spatial>
+        <spatial name="BF_R" width="0.009" rgba="0.4 0.6 0.4 1"><site site="s0R"/><geom geom="shoulder_R"/><site site="s5R"/><geom geom="elbow_R"/><site site="s7R"/></spatial>
+        <spatial name="BE_R" width="0.009" rgba="0.6 0.4 0.6 1"><site site="s0R"/><geom geom="shoulder_R" sidesite="x0R"/><site site="s6R"/><geom geom="elbow_R" sidesite="x1R"/><site site="s8R"/></spatial>
+    </tendon>
+
+    <!-- ================= Actuators ================= -->
+    <actuator>
+        <!-- Left -->
+        <muscle name="SF_L" tendon="SF_L"/>
+        <muscle name="SE_L" tendon="SE_L"/>
+        <muscle name="EF_L" tendon="EF_L"/>
+        <muscle name="EE_L" tendon="EE_L"/>
+        <muscle name="BF_L" tendon="BF_L"/>
+        <muscle name="BE_L" tendon="BE_L"/>
+
+        <motor name="shoulder_joint_L" joint="shoulder_L" gear="0.1" ctrlrange="-1 1" ctrllimited="true"/>
+        <motor name="elbow_joint_L" joint="elbow_L" gear="0.1" ctrlrange="-1 1" ctrllimited="true"/>
+
+        <!-- Right -->
+        <muscle name="SF_R" tendon="SF_R"/>
+        <muscle name="SE_R" tendon="SE_R"/>
+        <muscle name="EF_R" tendon="EF_R"/>
+        <muscle name="EE_R" tendon="EE_R"/>
+        <muscle name="BF_R" tendon="BF_R"/>
+        <muscle name="BE_R" tendon="BE_R"/>
+
+        <motor name="shoulder_joint_R" joint="shoulder_R" gear="0.1" ctrlrange="-1 1" ctrllimited="true"/>
+        <motor name="elbow_joint_R" joint="elbow_R" gear="0.1" ctrlrange="-1 1" ctrllimited="true"/>
+    </actuator>
+</mujoco>
